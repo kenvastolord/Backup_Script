@@ -1,0 +1,9 @@
+/backups/
+
+*.zip
+
+.DS_Store
+Thumbs.db
+
+venv/
+.env/
