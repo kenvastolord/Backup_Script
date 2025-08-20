@@ -9,6 +9,7 @@ Date: 2025-08-20
 def create_backup(source_path: str, output_dir: str) -> None:
     import datetime
     import os
+    import zipfile
 
     if not os.path.exists(source_path):
         raise FileNotFoundError(f"The source path '{source_path}' does not exists")
@@ -20,3 +21,13 @@ def create_backup(source_path: str, output_dir: str) -> None:
     backup_name = f"backup_{timestamp}.zip"
 
     backup_path = os.path.join(output_dir, backup_name)
+
+    with zipfile.ZipFile(backup_path, "w", zipfile.ZIP_DEFLATED) as backup_zip:
+        if os.path.isfile(source_path):
+            backup_zip.write(source_path, arcname=os.path.basename(source_path))
+        else:
+            for foldername, subfolders, filenames in os.walk(source_path):
+                for filename in filenames:
+                    file_path = os.path.join(foldername, filename)
+                    arcname = os.path.relpath(file_path, start=source_path)
+                    backup_zip.write(file_path, arcname=arcname)
