@@ -15,7 +15,7 @@ def create_backup(source_path: str, output_dir: str) -> None:
         raise FileNotFoundError(f"The source path '{source_path}' does not exists")
 
     if not os.path.exists(output_dir):
-        os.makedirs(source_path)
+        os.makedirs(output_dir)
 
     timestamp = datetime.datetime.now().strftime("%Y-%m-%d_%H-%M-%S")
     backup_name = f"backup_{timestamp}.zip"
@@ -26,7 +26,7 @@ def create_backup(source_path: str, output_dir: str) -> None:
         if os.path.isfile(source_path):
             backup_zip.write(source_path, arcname=os.path.basename(source_path))
         else:
-            for foldername, subfolders, filenames in os.walk(source_path):
+            for foldername, _, filenames in os.walk(source_path):
                 for filename in filenames:
                     file_path = os.path.join(foldername, filename)
                     arcname = os.path.relpath(file_path, start=source_path)
