@@ -6,7 +6,7 @@ Date: 2025-08-20
 """
 
 
-def create_backup(source_path: str, output_dir: str) -> None:
+def create_backup(source_path: str, output_dir: str) -> str:
     import datetime
     import os
     import zipfile
@@ -32,6 +32,7 @@ def create_backup(source_path: str, output_dir: str) -> None:
                         file_path = os.path.join(foldername, filename)
                         arcname = os.path.relpath(file_path, start=source_path)
                         backup_zip.write(file_path, arcname=arcname)
+        return backup_path
 
     except PermissionError as e:
         print(f"Permission Error : {e}")

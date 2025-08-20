@@ -1,6 +1,6 @@
 import argparse
 
-from backup import create_backup
+from .backup import create_backup
 
 
 def main():
@@ -14,7 +14,9 @@ def main():
 
     args = parser.parse_args()
 
-    create_backup(args.source, args.destination)
+    backup_file = create_backup(args.source, args.destination)
+    if backup_file:
+        print(f"Backup created successfully: {backup_file}")
 
 
 if __name__ == "__main__":
